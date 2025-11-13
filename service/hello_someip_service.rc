@@ -1,0 +1,12 @@
+on boot
+    mkdir /data/vsomeip 0770 system system
+    restorecon /data/vsomeip
+    rm /data/vsomeip/*
+
+service hello_someip_service /vendor/bin/hello_someip_service
+    class hal
+    user system
+    group system inet
+    setenv VSOMEIP_CONFIGURATION /vendor/etc/vsomeip/vsomeip-service.json
+    seclabel u:r:hal_vsomeip_default:s0
+    critical

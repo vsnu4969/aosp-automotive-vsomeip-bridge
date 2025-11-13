@@ -1,0 +1,6 @@
+service hello_someip_client /vendor/bin/hello_someip_client TestClient
+    class late_start
+    user system
+    group system inet
+    setenv VSOMEIP_CONFIGURATION /vendor/etc/vsomeip/vsomeip-client.json
+    disabled

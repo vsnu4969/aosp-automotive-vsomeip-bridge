@@ -1,0 +1,9 @@
+on boot
+    mkdir /data/vsomeip 0770 system system
+
+service hal_bridge /vendor/bin/hal_bridge
+    class late_start
+    user system
+    group system inet
+    setenv VSOMEIP_CONFIGURATION /vendor/etc/vsomeip/vsomeip-hal-bridge.json
+    seclabel u:r:hal_vsomeip_default:s0

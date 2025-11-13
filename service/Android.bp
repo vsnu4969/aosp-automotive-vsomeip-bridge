@@ -1,0 +1,24 @@
+// Build file for vSOME/IP Hello Service
+cc_binary {
+    name: "hello_someip_service",
+    vendor: true,
+    
+    srcs: ["hello_service.cpp"],
+    
+    shared_libs: [
+        "libvsomeip3",
+        "liblog",
+        "libutils",
+    ],
+    
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-std=c++14",
+    ],
+    
+    rtti: true,
+    
+    init_rc: ["hello_someip_service.rc"],
+}

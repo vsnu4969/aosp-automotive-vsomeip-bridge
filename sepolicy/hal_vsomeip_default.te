@@ -1,0 +1,40 @@
+# SELinux Policy for vSOME/IP Services
+# This file defines the security policy for hello_someip_service and hal_bridge
+# 
+# Copy this file to: device/<vendor>/<device>/sepolicy/vendor/hal_vsomeip_default.te
+
+type hal_vsomeip_default, domain;
+type hal_vsomeip_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_vsomeip_default)
+
+# Allow reading vendor configs
+# vSOME/IP services need to read their JSON configuration files from /vendor/etc/vsomeip/
+allow hal_vsomeip_default vendor_configs_file:dir r_dir_perms;
+allow hal_vsomeip_default vendor_configs_file:file r_file_perms;
+
+# Allow creating and using /data/vsomeip
+# vSOME/IP uses Unix domain sockets in /data/vsomeip for IPC between routing manager and clients
+allow hal_vsomeip_default vsomeip_data_file:dir create_dir_perms;
+allow hal_vsomeip_default vsomeip_data_file:file create_file_perms;
+allow hal_vsomeip_default vsomeip_data_file:sock_file create_file_perms;
+
+# Allow network access for vSOME/IP
+# UDP sockets are used for SOME/IP communication (service discovery and data transfer)
+allow hal_vsomeip_default self:udp_socket create_socket_perms_no_ioctl;
+allow hal_vsomeip_default self:unix_dgram_socket create_socket_perms;
+allow hal_vsomeip_default self:unix_stream_socket create_stream_socket_perms;
+allow hal_vsomeip_default node:udp_socket node_bind;
+allow hal_vsomeip_default port:udp_socket name_bind;
+allow hal_vsomeip_default self:capability { net_bind_service net_raw };
+
+# Allow logging
+allow hal_vsomeip_default vendor_shell_exec:file rx_file_perms;
+
+# Allow hal_bridge to execute dumpsys via vendor_shell
+# hal_bridge uses dumpsys to read/write Vehicle HAL properties
+allow hal_vsomeip_default vendor_toolbox_exec:file rx_file_perms;
+allow hal_vsomeip_default toolbox_exec:file rx_file_perms;
+
+# Allow reading system properties
+get_prop(hal_vsomeip_default, hwservicemanager_prop)

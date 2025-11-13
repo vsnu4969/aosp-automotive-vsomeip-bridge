@@ -1,0 +1,28 @@
+// Build file for vSOME/IP configuration files
+prebuilt_etc {
+    name: "vsomeip-service.json",
+    vendor: true,
+    src: "vsomeip-service.json",
+    sub_dir: "vsomeip",
+}
+
+prebuilt_etc {
+    name: "vsomeip-client.json",
+    src: "vsomeip-client.json",
+    sub_dir: "vsomeip",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "vsomeip-hal-bridge.json",
+    src: "vsomeip-hal-bridge.json",
+    sub_dir: "vsomeip",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "vsomeip-vhal.json",
+    src: "vsomeip-vhal.json",
+    sub_dir: "vsomeip",
+    vendor: true,
+}

@@ -1,0 +1,9 @@
+# SELinux File Type Definition for vSOME/IP
+# This file defines the vsomeip_data_file type used for /data/vsomeip
+#
+# Copy this content to: device/<vendor>/<device>/sepolicy/vendor/file.te
+# Or append to existing file.te if it already exists
+
+# Define vsomeip_data_file type for /data/vsomeip directory
+# This directory stores Unix domain sockets for vSOME/IP IPC
+type vsomeip_data_file, file_type, data_file_type;

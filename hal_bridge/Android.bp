@@ -1,0 +1,25 @@
+// Build file for HAL Bridge Service
+cc_binary {
+    name: "hal_bridge",
+    vendor: true,
+    
+    srcs: ["hal_bridge.cpp"],
+    
+    shared_libs: [
+        "libvsomeip3",
+        "liblog",
+        "libutils",
+        "libbase",
+    ],
+    
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-std=c++17",
+    ],
+    
+    rtti: true,
+    
+    init_rc: ["hal_bridge.rc"],
+}

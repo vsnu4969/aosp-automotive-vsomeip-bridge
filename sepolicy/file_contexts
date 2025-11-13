@@ -1,0 +1,12 @@
+# SELinux File Contexts for vSOME/IP Services
+# This file maps file paths to their SELinux security contexts
+#
+# Copy this content to: device/<vendor>/<device>/sepolicy/vendor/file_contexts
+# Or append to existing file_contexts if it already exists
+
+# vSOME/IP binaries - mark as hal_vsomeip_default executables
+/vendor/bin/hello_someip_service    u:object_r:hal_vsomeip_default_exec:s0
+/vendor/bin/hal_bridge              u:object_r:hal_vsomeip_default_exec:s0
+
+# vSOME/IP data directory - used for Unix domain sockets and shared memory
+/data/vsomeip(/.*)?                 u:object_r:vsomeip_data_file:s0

@@ -1,0 +1,27 @@
+{
+    "unicast": "127.0.0.1",
+    "logging": {
+        "level": "info",
+        "console": "true"
+    },
+    "applications": [
+        {
+            "name": "VHALExtension",
+            "id": "0x5544"
+        }
+    ],
+    "clients": [
+        {
+            "service": "0x1234",
+            "instance": "0x5678",
+            "unreliable": ["30509"]
+        }
+    ],
+    "routing": "VHALExtension",
+    "service-discovery": {
+        "enable": "true",
+        "multicast": "224.0.0.1",
+        "port": "30490",
+        "protocol": "udp"
+    }
+}
